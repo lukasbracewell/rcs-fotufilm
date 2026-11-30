@@ -6,8 +6,10 @@ workflows:
     environment:
       xcode: latest
     scripts:
-      - name: Install project generator
-        script: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - name: Install Halide and project generator
+        script: |
+          brew list halide >/dev/null 2>&1 || brew install halide
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
       - name: Build native diagnostic IPA
         script: bash rcs-ios/build-device.sh
     artifacts:
