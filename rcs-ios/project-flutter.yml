@@ -21,6 +21,8 @@ targets:
         product: FotufilmHost
       - package: FlutterNativeIntegration
         product: FlutterNativeIntegration
+      - package: FlutterNativeIntegration
+        product: FlutterPluginRegistrant
     preBuildScripts:
       - name: Flutter assemble
         script: /bin/sh "$FLUTTER_SWIFT_PACKAGE_OUTPUT/Scripts/flutter_integration.sh" assemble
