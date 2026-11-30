@@ -1,5 +1,6 @@
 #if canImport(Flutter)
 import Flutter
+import FlutterPluginRegistrant
 import SwiftUI
 
 /// Hosts the upstream FOTUFILM Flutter editor inside the native iOS shell.
@@ -11,6 +12,7 @@ final class FotufilmFlutterHost: ObservableObject {
     init() {
         engine = FlutterEngine(name: "fotufilm-editor")
         engine.run()
+        GeneratedPluginRegistrant.register(with: engine)
     }
 }
 
