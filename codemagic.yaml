@@ -6,8 +6,9 @@ workflows:
     environment:
       xcode: latest
     scripts:
-      - name: Install Halide and project generator
+      - name: Install Metal Toolchain, Halide and project generator
         script: |
+          xcodebuild -downloadComponent metalToolchain
           brew list halide >/dev/null 2>&1 || brew install halide
           brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
       - name: Build native diagnostic IPA
