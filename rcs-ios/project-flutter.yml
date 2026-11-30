@@ -1,0 +1,39 @@
+name: RCSFotufilmFlutter
+options:
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  Fotufilm:
+    path: ..
+  FlutterNativeIntegration:
+    path: ../flutter/build/ios/SwiftPackages/FlutterNativeIntegration
+targets:
+  RCSFotufilm:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: Fotufilm
+        product: FotufilmCore
+      - package: Fotufilm
+        product: FotufilmMetal
+      - package: Fotufilm
+        product: FotufilmHost
+      - package: FlutterNativeIntegration
+        product: FlutterNativeIntegration
+    preBuildScripts:
+      - name: Flutter assemble
+        script: /bin/sh "$FLUTTER_SWIFT_PACKAGE_OUTPUT/Scripts/flutter_integration.sh" assemble
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rockcastle.fotufilm
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: RCS FOTUFILM
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: RCSFotufilm/App/RCSFotufilm-Bridging-Header.h
+        FLUTTER_SWIFT_PACKAGE_OUTPUT: "$(SRCROOT)/../flutter/build/ios/SwiftPackages"
+        FLUTTER_APPLICATION_PATH: "$(SRCROOT)/../flutter"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
