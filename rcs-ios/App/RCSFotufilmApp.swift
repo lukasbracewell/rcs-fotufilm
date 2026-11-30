@@ -5,7 +5,13 @@ import FotufilmMetal
 @main
 struct RCSFotufilmApp: App {
     var body: some Scene {
-        WindowGroup { EngineCheckView() }
+        WindowGroup {
+#if canImport(Flutter)
+            FlutterEditorView()
+#else
+            EngineCheckView()
+#endif
+        }
     }
 }
 
@@ -22,10 +28,6 @@ struct EngineCheckView: View {
         .padding()
         .preferredColorScheme(.dark)
         .task {
-            // iOS is intentionally built with Halide ahead-of-time kernels. The CPU
-            // Halide entry point reports false on iOS because the compiler/JIT is not
-            // shipped in the app; the actual production path is the linked Metal AOT
-            // renderer. Treat that renderer as the Halide engine readiness signal.
             let metal = HalideMetalFilmRenderer.shared != nil
             let stocks = FilmStock.presets.count
             let ready = metal && stocks > 0
