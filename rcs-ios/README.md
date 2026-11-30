@@ -14,7 +14,7 @@ Upstream reference: 87a3f46af093a9e6bf76acf21aca83d3b9e2c600. Preserve upstream 
 2. Import original RAW via security-scoped file copy; retain original for export. Verify stock and paper resources load.
 3. Compare deterministic reference renders across original and iOS backends, including stage outputs and fixed grain seed.
 4. Use original full-resolution strip-based development and native encoding; validate dimensions, orientation, ICC and saved file before reporting success. Test 12/24/48 MP, repeated exports and cancellation.
-5. Map every original edit control to LOOKS, FILM, PRINT, OUTPUT or dedicated camera/negative/video workspace. Preserve defaults and ranges; explicitly report unsupported modes.
+5. Map every original edit control to LOOKS, FILM, PRINT, OUTPUT or dedicated camera/negative/video/video workspace. Preserve defaults and ranges; explicitly report unsupported modes.
 6. Codemagic unsigned device IPA for Sideloadly; physical device verification required.
 
-Status: integration design only; no compiled iOS application yet.
+The native target links `FotufilmHost` into the application image. This is required by the upstream Flutter editor's iOS FFI path (`DynamicLibrary.process()`). The diagnostic screen remains a milestone only; the full Flutter runner and iOS presenter are the next integration stage.
