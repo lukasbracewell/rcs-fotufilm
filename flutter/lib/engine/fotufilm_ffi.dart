@@ -58,7 +58,14 @@ class FotufilmLibrary {
 
   static FotufilmLibrary? _shared;
 
-  static FotufilmLibrary open() => _shared ??= FotufilmLibrary._(DynamicLibrary.open(_path()));
+  static FotufilmLibrary open() => _shared ??= FotufilmLibrary._(_load());
+
+  /// iOS embeds the FOTUFILM host symbols in the application image alongside the
+  /// Halide AOT kernels. There is no macOS-style Frameworks/libfotufilm.dylib
+  /// to open on a device, so resolve the C host API from the process itself.
+  static DynamicLibrary _load() => Platform.isIOS
+      ? DynamicLibrary.process()
+      : DynamicLibrary.open(_path());
 
   static String _path() {
     final override = Platform.environment['FOTUFILM_LIBRARY'];
