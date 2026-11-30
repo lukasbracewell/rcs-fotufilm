@@ -160,6 +160,17 @@ class _TopBar extends StatelessWidget {
             ),
           ],
           _History(editor: editor),
+          Expanded(
+            child: Center(
+              child: Text(
+                'RCS FOTUFILM',
+                style: editorText(context,
+                    size: TextSizes.section,
+                    weight: FontWeight.w700,
+                    color: Palette.of(context).text),
+              ),
+            ),
+          ),
           const Spacer(),
           if (editor.exporter.busy) ...[
             ExportProgressButton(editor: editor, size: PhoneMetrics.roundButton),
@@ -177,6 +188,7 @@ class _TopBar extends StatelessWidget {
           const SizedBox(width: 6),
           RoundButton(
             glyph: 'fotu.ui.share',
+            text: 'EXPORT',
             label: 'Export (${shortcutLabel('⌘E')})',
             onPressed: doc != null && editor.stocks.isNotEmpty && !exporting
                 ? commands.actions.export
@@ -469,11 +481,13 @@ class RoundButton extends StatelessWidget {
     required this.onPressed,
     this.size = PhoneMetrics.roundButton,
     this.opensMenu = false,
+    this.text,
   });
 
   final String glyph, label;
   final VoidCallback? onPressed;
   final double size;
+  final String? text;
 
   /// It opens a menu, so it acts as the press starts.
   final bool opensMenu;
@@ -492,17 +506,21 @@ class RoundButton extends StatelessWidget {
         onTapDown: opensMenu && enabled ? (_) => onPressed!() : null,
         onTap: opensMenu ? null : onPressed,
         child: Container(
-          width: size,
+          width: text == null ? size : 78,
           height: size,
           decoration: BoxDecoration(
-            color: const Color(0xFF202020),
-            shape: BoxShape.circle,
+            color: text == null ? const Color(0xFF202020) : const Color(0xFF4A3924),
+            borderRadius: BorderRadius.circular(text == null ? size / 2 : 10),
             border: Border.all(color: const Color(0x1FFFFFFF), width: .5),
           ),
           alignment: Alignment.center,
-          child: Glyph(glyph,
-              size: size * .5,
-              color: enabled ? palette.text : palette.text.withValues(alpha: .3)),
+          child: text == null
+              ? Glyph(glyph,
+                  size: size * .5,
+                  color: enabled ? palette.text : palette.text.withValues(alpha: .3))
+              : Text(text!,
+                  style: capsText(context,
+                      color: enabled ? palette.text : palette.text.withValues(alpha: .3))),
         ),
       ),
     );
