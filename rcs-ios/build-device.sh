@@ -27,6 +27,19 @@ xcodegen generate --spec rcs-ios/project.yml
 xcodebuild -project rcs-ios/RCSFotufilm.xcodeproj -scheme RCSFotufilm -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/rcs-ios/DerivedData CODE_SIGNING_ALLOWED=NO build
 APP=build/rcs-ios/DerivedData/Build/Products/Release-iphoneos/RCSFotufilm.app
 test -f "$APP/RCSFotufilm"
+if command -v nm >/dev/null 2>&1; then
+  SYMBOL_IMAGE="$APP/RCSFotufilm"
+  if [[ -f "$APP/Frameworks/FotufilmHost.framework/FotufilmHost" ]]; then
+    SYMBOL_IMAGE="$APP/Frameworks/FotufilmHost.framework/FotufilmHost"
+  fi
+  nm -gU "$SYMBOL_IMAGE" > build/rcs-ios/app-symbols.txt
+  for symbol in _fotufilm_api_version _fotufilm_engine_create _fotufilm_host_call; do
+    grep -q "$symbol" build/rcs-ios/app-symbols.txt || {
+      echo "error: missing linked FOTUFILM host symbol $symbol" >&2
+      exit 1
+    }
+  done
+fi
 mkdir -p build/rcs-ios/ipa/Payload
 ditto "$APP" build/rcs-ios/ipa/Payload/RCSFotufilm.app
 (cd build/rcs-ios/ipa && zip -qr ../RCSFotufilm-engine-check.ipa Payload)
