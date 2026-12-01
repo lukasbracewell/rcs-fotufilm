@@ -3,11 +3,9 @@
 // conversion on the GPU (shaders/display_p3_to_srgb.frag).
 import 'dart:ui' as ui;
 
-import 'package:flutter/rendering.dart' show PlatformViewHitTestBehavior;
-import 'package:flutter/services.dart' show StandardMessageCodec;
 import 'package:flutter/widgets.dart';
 
-import '../../engine/presenter.dart';
+import '../../engine/platform_photo_layer.dart';
 
 abstract final class ColourConversion {
   static ui.FragmentProgram? _program;
@@ -51,12 +49,6 @@ class PresentedLayer extends StatelessWidget {
   final String layer;
 
   @override
-  Widget build(BuildContext context) => AppKitView(
-        // Comparing shows another layer: its own view.
-        key: ValueKey(layer),
-        viewType: NativePresenter.viewType,
-        creationParams: {'layer': layer},
-        creationParamsCodec: const StandardMessageCodec(),
-        hitTestBehavior: PlatformViewHitTestBehavior.transparent,
-      );
+  Widget build(BuildContext context) => NativePhotoLayer(layer: layer);
 }
+
