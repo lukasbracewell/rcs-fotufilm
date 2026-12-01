@@ -247,6 +247,7 @@ class _Sheet extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: palette.panel,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         border: Border(top: BorderSide(color: palette.border, width: .5)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -410,6 +411,7 @@ class _DeckBar extends StatelessWidget {
       padding: EdgeInsets.only(bottom: bottom),
       decoration: BoxDecoration(
         color: const Color(0xFF0D0D0D),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
         border: Border(top: BorderSide(color: palette.border, width: .5)),
       ),
       child: LayoutBuilder(builder: (context, constraints) {
@@ -452,20 +454,25 @@ class _DeckButton extends StatelessWidget {
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Container(
             width: 34,
-            height: 26,
-            decoration: BoxDecoration(
-              color: selected ? const Color(0xFF333333) : null,
-              borderRadius: BorderRadius.circular(9),
-            ),
+            height: 24,
             alignment: Alignment.center,
             child: Glyph(deck.glyph, size: PhoneMetrics.deckIcon, color: fg),
           ),
-          const SizedBox(height: 3),
-          Text(deck.title,
+          const SizedBox(height: 2),
+          Text(deck.title.toUpperCase(),
               maxLines: 1,
               overflow: TextOverflow.visible,
               softWrap: false,
-              style: editorText(context, size: 9, weight: FontWeight.w500, color: fg)),
+              style: editorText(context, size: 9, weight: FontWeight.w600, color: fg)),
+          const SizedBox(height: 3),
+          Container(
+            width: 28,
+            height: 2,
+            decoration: BoxDecoration(
+              color: selected ? palette.accent : const Color(0x00000000),
+              borderRadius: BorderRadius.circular(1),
+            ),
+          ),
         ]),
       ),
     );
